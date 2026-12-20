@@ -42,7 +42,7 @@
 /// - n (int):
 /// -> array
 #let get-head-tail(nums, n) = {
-  assert(n >= 0, "head length should be non-negative")
+  assert(n >= 0, message: "head length should be non-negative")
   if nums.len() < n {
     (nums, ())
   } else {
