@@ -110,7 +110,7 @@ Optional arguments are as follows:
 <table>
   <tr>
     <td align="center"><img src="gallery/cycle.png" width="400" alt="cycle example"><br><strong>cycle: example</strong></td>
-    <td align="center"><img src="gallery/is-list.png" width="400" alt="is-list example"><br><strong>is-list: true</strong></td>
+    <td align="center"><img src="gallery/is-list.png" width="400" alt="is-list example"><br><strong>is-list: example</strong></td>
   </tr>
 </table>
 
