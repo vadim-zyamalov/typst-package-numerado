@@ -20,14 +20,41 @@ I've also rearranged code to make it easier (from my point of view) to read and 
 
 ## Usage
 
-```ts
-#import "@preview/numerado:0.1.0"
+```typst
+#import "@preview/numerado:0.2.0": formatter
+#import "@preview/equate:0.3.4": *
 
-// Use full-width roman numerals for titles, and lowercase russian letters
-#set heading(numbering: numerado.formatter(
-  "{fullwidth-upper-roman}.{fullwidth-lower-roman}.{lower-russian}"
-))
+#show: equate
+#set math.equation(numbering: formatter("{upper-russian}"))
+
+#set enum(full: true, numbering: formatter("{lower-russian}.{A}.{arabic-indic})", cycle: false))
+
++ #lorem(10)
++ #lorem(10)
+  + #lorem(10)
+  + #lorem(10)
+    + #lorem(10)
+    + #lorem(10)
+      + #lorem(10)
+      + #lorem(10)
+        + #lorem(10)
+        + #lorem(10)
+  + #lorem(10)
++ #lorem(10)
+
+$
+  E & != m c^3 \
+  E & = m c^2 #<einstein>
+$
+
+See classic @einstein
 ```
+
+<table>
+  <tr>
+    <td align="center"><img src="gallery/numerado.png" width="400" alt="numerado example"></td>
+  </tr>
+</table>
 
 ### Patterns
 
@@ -44,56 +71,49 @@ patterns. This way, `"{upper-roman}.{decimal})"` can be shortened to
 
 ### API
 
-numerado exposes two functions, `format` and `formatter`.
-
-#### `format(fmt, styles: (:), cycle: false, ..nums)`
-
-This function uses the same api as typst's `numbering()` and takes the pattern
-string as its first positional argument, and numbers as trailing arguments. An
-optional `styles` argument allows for [user-defined styles](#user-defined-styles).
-Another one optional `cycle` argument defines what to do when patterns provide less
-elements than nums has: if `false` then standard typst behaviour is applied i.e.
-the last pattenr is repeated; if `true` the thole pattern string is cycled.
+numerado exposes three functions, `format`, `formatter`, and `numerado-wrap-it`.
 
 ```typst
-#import "@preview/numerado:0.1.0": formatter
-#import "@preview/equate:0.3.4": *
-
-#show: equate
-#set page(height: auto, margin: auto)
-#set enum(full: true, numbering: formatter("{lower-russian}.{A}.", cycle: true))
-#set math.equation(numbering: formatter("{upper-russian}"))
-
-+ #lorem(20)
-+ #lorem(20)
-  + #lorem(30)
-    + #lorem(30)
-      + #lorem(30)
-        + #lorem(30)
-  + #lorem(30)
-+ #lorem(20)
-
-$
-  E & != m c^3 \
-  E & = m c^2 #<einstein>
-$
-
-See classic @einstein
+format(fmt, styles: (:), cycle: false, is-list: false, ..nums)
+formatter(fmt, styles: (:), cycle: false, is-list: false)
 ```
+
+This functions use the same api as typst's `numbering()` and take the pattern
+string as their first positional argument.
+`format` alse takes numbers as trailing arguments.
+
+Optional arguments are as follows:
+- An optional `styles` argument allows for [user-defined styles](#user-defined-styles).
+- An optional `cycle` argument defines what to do when patterns provide less
+  elements than nums has: if `false` then standard typst behaviour is applied i.e.
+  the last pattern is repeated; if `true` the whole pattern string is cycled.
+  If pattern is cycled and `full` is true then the prefix of the last pattern is
+  used for the first one.
+- An optional `is-list` argument is aimed to solve a limitation of enumerated list numbering.
+  While headings have proper tools to handle the numbering of nested headings, i.e.
+  the heading counter returns an array of numbers for nested headings, so custom
+  functions are able to format them properly, lists lack this possibility.
+  Due to the documentation, if `full` argument of `enum` is set to `false` then
+  any custom numbering function receive only one number.
+  If means that `formatter` will use only the top level style.
+  At the same time standard numbering mechanism work as expected.
+
+  if `is-list` is set to `true` then `formatter` being given a single number
+  checks the depth of nested lists and formats it properly with respect to
+  `cycle` option.
+  For this to work one should use `numerado-wrap-it` function in `show` rule
+  as follows
+  ```typst
+  #show enum: numerado-wrap-it
+  ```
 
 <table>
   <tr>
-    <td align="center"><img src="gallery/cycle-false.png" width="400" alt="cycle: false"><br><strong>cycle: false</strong></td>
-    <td align="center"><img src="gallery/cycle-true.png" width="400" alt="cycle: true"><br><strong>cycle: true</strong></td>
+    <td align="center"><img src="gallery/cycle.png" width="400" alt="cycle example"><br><strong>cycle: example</strong></td>
+    <td align="center"><img src="gallery/is-list.png" width="400" alt="is-list example"><br><strong>is-list: true</strong></td>
   </tr>
 </table>
 
-#### `formatter(fmt, styles: (:), cycle: false)`
-
-This function is little more than a shorter version of `format.with(..)`. It
-takes a pattern string and an optional `styles` and `cycle` arguments, and return the
-matching numbering functions. This is mainly intended to be used for `#set`
-rules.
 
 ## User-defined styles
 
