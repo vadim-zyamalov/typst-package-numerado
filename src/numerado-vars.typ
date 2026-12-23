@@ -1,3 +1,6 @@
+/// State
+#let list-depth = state("list-depth", 0)
+
 /// Magic variables:
 /// The list of supported numbering systems.
 #let system-list = ("cyclic", "symbolic", "alphabetic", "fixed", "numeric", "additive")
